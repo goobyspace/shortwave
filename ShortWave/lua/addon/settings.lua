@@ -125,11 +125,17 @@ function core.Settings:Initialize()
     end
 
     do
-        -- this creates a slightly inset button
-        layout:AddInitializer(CreateSettingsButtonInitializer("Reset Shortwave Player", "Reset Position", function()
-            core.PlayerWindow.window:ClearAllPoints()
-            core.PlayerWindow.window:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
-        end, nil, true))
+        -- keep addon callbacks out of the pool used by blizzard's protected settings buttons
+        local initializer = Settings.CreateElementInitializer("ShortWaveSettingsButtonControlTemplate", {
+            name = "Reset Shortwave Player",
+            buttonText = "Reset Position",
+            buttonClick = function()
+                core.PlayerWindow.window:ClearAllPoints()
+                core.PlayerWindow.window:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+            end,
+        })
+        initializer:AddSearchTags("Reset Shortwave Player", "Reset Position")
+        Settings.RegisterInitializer(category, initializer)
     end
 
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer("Shuffling"));

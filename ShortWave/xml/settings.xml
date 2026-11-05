@@ -1,0 +1,3 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Frame name="ShortWaveSettingsButtonControlTemplate" inherits="SettingButtonControlTemplate" virtual="true"/>
+</Ui>

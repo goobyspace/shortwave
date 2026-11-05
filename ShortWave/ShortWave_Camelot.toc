@@ -14,6 +14,7 @@ libs/LibDBIcon-1.0/lib.xml
 xml/search.xml
 xml/playlist.xml
 xml/tooltipplaylist.xml
+xml/settings.xml
 lua/resources/dataloader.lua
 lua/resources/utils.lua
 lua/resources/camelot.lua
