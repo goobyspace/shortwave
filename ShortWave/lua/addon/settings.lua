@@ -67,6 +67,15 @@ local function OnSettingChanged(setting, value)
     end
 end
 
+local function AddSectionHeader(layout, name)
+    layout:AddInitializer(Settings.CreateElementInitializer("ShortWaveSettingsListSectionHeaderTemplate", { name = name }))
+end
+
+local function CreateCheckbox(category, setting, tooltip)
+    local initializer = Settings.CreateControlInitializer("ShortWaveSettingsCheckboxControlTemplate", setting, nil, tooltip)
+    Settings.RegisterInitializer(category, initializer)
+end
+
 -- create the vertical layout category and add the settings to it
 function core.Settings:Initialize()
     MyAddOn_SavedVars = {}
@@ -75,7 +84,7 @@ function core.Settings:Initialize()
     -- https://github.com/Gethe/wow-ui-source
     local category, layout = Settings.RegisterVerticalLayoutCategory("Shortwave")
 
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer("General"));
+    AddSectionHeader(layout, "General")
 
     do
         local variable = "soundChannel"
@@ -104,7 +113,9 @@ function core.Settings:Initialize()
             type(defaultValue), name, defaultValue)
         setting:SetValueChangedCallback(OnSettingChanged)
 
-        Settings.CreateDropdown(category, setting, GetOptions, tooltip)
+        local initializer = Settings.CreateControlInitializer("ShortWaveSettingsDropdownControlTemplate", setting, GetOptions,
+            tooltip)
+        Settings.RegisterInitializer(category, initializer)
     end
 
     do
@@ -121,7 +132,7 @@ function core.Settings:Initialize()
             name, defaultValue)
         setting:SetValueChangedCallback(OnSettingChanged)
 
-        Settings.CreateCheckbox(category, setting, nil)
+        CreateCheckbox(category, setting, nil)
     end
 
     do
@@ -138,7 +149,7 @@ function core.Settings:Initialize()
         Settings.RegisterInitializer(category, initializer)
     end
 
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer("Shuffling"));
+    AddSectionHeader(layout, "Shuffling")
 
     do
         local name = "Keep Delay in Shuffle"
@@ -153,7 +164,7 @@ function core.Settings:Initialize()
 
         local tooltip =
         "When this toggle is ticked, a shuffled playlist will try to keep the delay between songs in the same place it was before shuffling. \nToggling it off will ignore the delays entirely when shuffling."
-        Settings.CreateCheckbox(category, setting, tooltip)
+        CreateCheckbox(category, setting, tooltip)
     end
 
     do
@@ -169,10 +180,10 @@ function core.Settings:Initialize()
 
         local tooltip =
         "When this toggle is ticked, delays will attempt to stay before their original next sound when shuffling a playlist. \nToggling it off will attempt to keep delays intact after their original sound instead."
-        Settings.CreateCheckbox(category, setting, tooltip)
+        CreateCheckbox(category, setting, tooltip)
     end
 
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer("Broadcasting"));
+    AddSectionHeader(layout, "Broadcasting")
     do
         if not ShortWaveVariables.broadcasting then
             ShortWaveVariables.broadcasting = {}
@@ -190,7 +201,7 @@ function core.Settings:Initialize()
 
         local tooltip =
         "When this toggle is ticked, any audio you play in the music channel will be broadcasted to your group if you are the leader. \nToggling it off will mean any audio you play will only be heard by you no matter if you are the leader or not."
-        Settings.CreateCheckbox(category, setting, tooltip)
+        CreateCheckbox(category, setting, tooltip)
     end
     do
         local name = "Ambience"
@@ -206,7 +217,7 @@ function core.Settings:Initialize()
 
         local tooltip =
         "When this toggle is ticked, any audio you play in the ambience channel will be broadcasted to your group if you are the leader. \nToggling it off will mean any audio you play will only be heard by you no matter if you are the leader or not."
-        Settings.CreateCheckbox(category, setting, tooltip)
+        CreateCheckbox(category, setting, tooltip)
     end
     do
         local name = "SFX"
@@ -222,10 +233,10 @@ function core.Settings:Initialize()
 
         local tooltip =
         "When this toggle is ticked, any audio you play in the SFX channel will be broadcasted to your group if you are the leader. \nToggling it off will mean any audio you play will only be heard by you no matter if you are the leader or not."
-        Settings.CreateCheckbox(category, setting, tooltip)
+        CreateCheckbox(category, setting, tooltip)
     end
 
-    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer("Listening"));
+    AddSectionHeader(layout, "Listening")
     do
         if not ShortWaveVariables.listening then
             ShortWaveVariables.listening = {}
@@ -243,7 +254,7 @@ function core.Settings:Initialize()
 
         local tooltip =
         "When this toggle is ticked, any audio your group leader (or assist) plays in their music channel will be played back to you.\nToggling it off mean you will not hear any music played by your group."
-        Settings.CreateCheckbox(category, setting, tooltip)
+        CreateCheckbox(category, setting, tooltip)
     end
     do
         local name = "Ambience"
@@ -259,7 +270,7 @@ function core.Settings:Initialize()
 
         local tooltip =
         "When this toggle is ticked, any audio your group leader (or assist) plays in their ambience channel will be played back to you.\nToggling it off mean you will not hear any ambience played by your group."
-        Settings.CreateCheckbox(category, setting, tooltip)
+        CreateCheckbox(category, setting, tooltip)
     end
     do
         local name = "SFX"
@@ -275,7 +286,7 @@ function core.Settings:Initialize()
 
         local tooltip =
         "When this toggle is ticked, any audio your group leader (or assist) plays in their SFX channel will be played back to you.\nToggling it off mean you will not hear any SFX played by your group."
-        Settings.CreateCheckbox(category, setting, tooltip)
+        CreateCheckbox(category, setting, tooltip)
     end
 
     Settings.RegisterAddOnCategory(category)

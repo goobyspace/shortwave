@@ -1,3 +1,6 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Frame name="ShortWaveSettingsListSectionHeaderTemplate" inherits="SettingsListSectionHeaderTemplate" virtual="true"/>
+    <Frame name="ShortWaveSettingsCheckboxControlTemplate" inherits="SettingsCheckboxControlTemplate" virtual="true"/>
+    <Frame name="ShortWaveSettingsDropdownControlTemplate" inherits="SettingsDropdownControlTemplate" virtual="true"/>
     <Frame name="ShortWaveSettingsButtonControlTemplate" inherits="SettingButtonControlTemplate" virtual="true"/>
 </Ui>
